@@ -1,0 +1,28 @@
+services:
+  workspace:
+    image: website-kkn-isolated:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace
+    user: node
+    init: true
+    stdin_open: true
+    tty: true
+    read_only: false
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    volumes:
+      - type: bind
+        source: .
+        target: /workspace
+        read_only: false
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:5173:5173"
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
