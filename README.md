@@ -5,9 +5,22 @@ Portal KKN KREASI untuk profil desa, direktori contoh UMKM, kesiapan peta risiko
 ## Halaman
 - Beranda (/)
 - Profil desa (/profil)
-- Direktori dan pencarian UMKM (/umkm), dengan detail (/umkm/:id)
+- Pemerintahan desa (/pemerintahan)
+- Direktori UMKM (/umkm), dengan detail (/umkm/:id)
+- Wisata desa (/wisata)
+- Berita, pengumuman, agenda, dan dokumen (/informasi)
 - Peta risiko (/peta-risiko), kosong sampai data resmi ditinjau tim PWK
 - Tentang KREASI (/tentang)
+
+## Admin CMS dan Supabase
+1. Buat proyek Supabase dan salin `.env.example` ke `.env.local`. Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable/anon key saja). Jangan taruh service-role/secret key di frontend.
+2. Ikuti [`supabase/SQL_EDITOR.md`](supabase/SQL_EDITOR.md) untuk menjalankan file SQL Editor satu per satu dalam urutan migration yang benar. Jika guard menemukan resource bernama sama, hentikan dan periksa; jangan menghapus resource existing.
+3. Matikan pendaftaran publik di Supabase Auth. Buat akun operator lewat Dashboard, lalu tambahkan UUID Auth pengguna itu ke `public.admin_users` melalui kanal tepercaya. Jangan menaruh UUID allowlist atau kredensial operator di frontend.
+4. Buka `/admin`. CMS menyediakan CRUD untuk konten desa, UMKM/produk, wisata, informasi publik, data peta, dan pengaturan. Kontak pemilik UMKM tersimpan terpisah di tabel privat; konten peta harus punya sumber resmi dan metadata peninjau untuk dapat dipublikasikan.
+5. Bucket foto bersifat publik untuk aset yang memang aman dipublikasikan. Dokumen PDF tetap privat dan hanya dapat diberi signed URL ketika direferensikan oleh dokumen berstatus published.
+
+Tanpa konfigurasi proyek, aplikasi tetap aman dalam keadaan CMS nonaktif. Perubahan ini menyiapkan migration lokal; penerapan, RLS, Storage, dan alur Auth belum diverifikasi terhadap proyek Supabase nyata.
+
 
 Nama/wilayah desa adalah placeholder. Profil usaha, produk, dan foto direktori merupakan demonstrasi; foto hanya ilustrasi, bukan dokumentasi desa/usaha lokal. Verifikasi sumber berwenang sebelum publikasi.
 
