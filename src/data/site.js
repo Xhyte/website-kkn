@@ -43,9 +43,4 @@ export const businesses = [
 ];
 // Isi dengan FeatureCollection resmi yang telah ditinjau tim PWK.
 export const riskGeoJSON = { type: "FeatureCollection", features: [] };
-export const teams = [
-  "Perencanaan Wilayah dan Kota",
-  "Teknik Industri",
-  "Teknik Informatika",
-  "Desain Komunikasi Visual",
-];
+export const teams = ["KKN DESA BULOK 2026"];
